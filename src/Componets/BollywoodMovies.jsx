@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+import './BollywoodMovies.css'
 
 
 function BollywoodMovies({bollywodmovies}) {
@@ -8,6 +9,14 @@ function BollywoodMovies({bollywodmovies}) {
     const[movies,setmovies]=useState(bollywodmovies)
     const[search,setsearch]=useState("")
     const[sortby,setsortby]=useState('title')
+
+    const getrating=(rating)=>{
+        if(rating>9)return "blockbuster"
+        if(rating >8) return "superhit"
+        if(rating >7)return "hit"
+        return "Average"
+
+    }
 
     
 
@@ -24,11 +33,11 @@ function BollywoodMovies({bollywodmovies}) {
                 {
                     movies.map((movie)=>{
                         return(
-                        <div className='movie-card' key={movie.id}>
+                        <div className={`movie-card ${getrating}`} key={movie.id}>
                             <img src={movie.img} alt={movie.titile}  className='movie-image'/>
                             <h3 className='movie-title'>{movie.titile}</h3>
                             <p>{movie.year}</p>
-                            <p>{movie.rating}/10</p>
+                            <p className={`rating ${getrating} `}>{movie.rating}/10</p>
                             
                             <p>{movie.genre}</p>
 
